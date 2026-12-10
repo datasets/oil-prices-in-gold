@@ -1,0 +1,100 @@
+{
+  "name": "oil-prices-in-gold",
+  "title": "Oil prices in gold",
+  "description": "Monthly crude oil prices measured in grams of gold per barrel and barrels per troy ounce, with source dollar prices, January 1960–November 2026. Derived from the World Bank Pink Sheet.",
+  "status": "archived",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "World Bank Commodity Price Data (The Pink Sheet), monthly workbook, December 2026 release",
+      "path": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-10"
+  },
+  "resources": [
+    {
+      "name": "monthly",
+      "title": "Monthly oil prices in gold",
+      "path": "data/monthly.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Calendar month, dated on its first day; January 1960 to November 2026."
+          },
+          {
+            "name": "oil_usd_per_barrel",
+            "type": "number",
+            "description": "World Bank crude oil average, nominal US dollars per barrel; the published average series is retained directly, not recomputed."
+          },
+          {
+            "name": "gold_usd_per_troy_ounce",
+            "type": "number",
+            "description": "World Bank monthly gold price, nominal US dollars per troy ounce. Spot average of daily rates from June 2025; previously London afternoon fixing, 99.5% fine, average of daily rates."
+          },
+          {
+            "name": "gold_grams_per_barrel",
+            "type": "number",
+            "description": "Derived gold grams per barrel of crude oil: oil_usd_per_barrel / gold_usd_per_troy_ounce * 31.1034768. Ratio of monthly average prices, not an average of daily ratios."
+          },
+          {
+            "name": "oil_barrels_per_troy_ounce",
+            "type": "number",
+            "description": "Derived barrels of crude oil per troy ounce of gold: gold_usd_per_troy_ounce / oil_usd_per_barrel. Ratio of monthly average prices."
+          }
+        ],
+        "primaryKey": [
+          "date"
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "gold-cost-of-oil",
+      "title": "Gold grams needed to buy a barrel of oil",
+      "specType": "simple",
+      "resources": [
+        "monthly"
+      ],
+      "spec": {
+        "type": "line",
+        "group": "date",
+        "series": [
+          "gold_grams_per_barrel"
+        ]
+      }
+    },
+    {
+      "name": "gold-oil-purchasing-power",
+      "title": "Barrels of oil bought by one troy ounce of gold",
+      "specType": "simple",
+      "resources": [
+        "monthly"
+      ],
+      "spec": {
+        "type": "line",
+        "group": "date",
+        "series": [
+          "oil_barrels_per_troy_ounce"
+        ]
+      }
+    }
+  ]
+}

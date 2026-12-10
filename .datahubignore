@@ -1,0 +1,12 @@
+archive/
+scripts/
+AGENTS.md
+build.ts
+fetch.ts
+package.json
+package-lock.json
+node_modules/
+.github/
+.git/
+.gitignore
+config.json
