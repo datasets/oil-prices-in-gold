@@ -1,7 +1,7 @@
 {
   "name": "oil-prices-in-gold",
   "title": "Oil prices in gold",
-  "description": "Monthly crude oil prices measured in grams of gold per barrel and barrels per troy ounce, with source dollar prices, January 1960–November 2026. Derived from the World Bank Pink Sheet.",
+  "description": "The price of a barrel of crude oil in grams of gold, monthly from 1960 to November 2026, from World Bank prices. A barrel cost 4.6 grams of gold at its 2008 peak and about 0.7 grams in November 2026.",
   "status": "structured",
   "licenses": [
     {
@@ -68,31 +68,35 @@
   "views": [
     {
       "name": "gold-cost-of-oil",
-      "title": "Gold grams needed to buy a barrel of oil",
-      "specType": "simple",
-      "resources": [
-        "monthly"
-      ],
+      "title": "A barrel of oil costs less gold than in 1960",
+      "description": "Grams of gold needed to buy one barrel of crude oil, monthly. The peak was 4.6 grams in June 2008; the low was 0.39 grams in April 2020.",
+      "resourceName": "monthly",
+      "specType": "plot",
       "spec": {
-        "type": "line",
-        "group": "date",
-        "series": [
-          "gold_grams_per_barrel"
-        ]
-      }
-    },
-    {
-      "name": "gold-oil-purchasing-power",
-      "title": "Barrels of oil bought by one troy ounce of gold",
-      "specType": "simple",
-      "resources": [
-        "monthly"
-      ],
-      "spec": {
-        "type": "line",
-        "group": "date",
-        "series": [
-          "oil_barrels_per_troy_ounce"
+        "dateFields": [
+          "date"
+        ],
+        "height": 400,
+        "marginLeft": 60,
+        "x": {
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "label": "Grams of gold per barrel",
+          "domain": [
+            0,
+            5
+          ]
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "date",
+            "y": "gold_grams_per_barrel",
+            "stroke": "#b45309",
+            "tip": true
+          }
         ]
       }
     }
